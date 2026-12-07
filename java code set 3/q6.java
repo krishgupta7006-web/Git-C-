@@ -39,7 +39,6 @@ class PermanentEmployee extends Employee
         return basicSalary + bonus;
     }
 
-    // Method overloading
     double calculateSalary(double extraBonus)
     {
         return basicSalary + bonus + extraBonus;
