@@ -1,12 +1,12 @@
 
 abstract class Employee
 {
-    int employeeId;
+    int id;
     String name;
 
-    Employee(int employeeId, String name)
+    Employee(int id, String name)
     {
-        this.employeeId = employeeId;
+        this.id = id;
         this.name = name;
     }
 
@@ -14,71 +14,64 @@ abstract class Employee
 
     void display()
     {
-        IO.println("Employee ID: " + employeeId);
-        IO.println("Name: " + name);
+        IO.println("Employee ID: " + id);
+        IO.println("Employee Name: " + name);
     }
 }
+
 
 class PermanentEmployee extends Employee
 {
     double basicSalary;
-    double bonus;
+    double allowance;
 
-    PermanentEmployee(int employeeId, String name,
-                      double basicSalary, double bonus)
+    PermanentEmployee(int id, String name, double basicSalary, double allowance)
     {
-        super(employeeId, name);
-
+        super(id, name);
         this.basicSalary = basicSalary;
-        this.bonus = bonus;
+        this.allowance = allowance;
     }
 
     @Override
     double calculateSalary()
     {
-        return basicSalary + bonus;
+        return basicSalary + allowance;
     }
 
-    double calculateSalary(double extraBonus)
+    double calculateSalary(double bonus)
     {
-        return basicSalary + bonus + extraBonus;
+        return basicSalary + allowance + bonus;
     }
 }
 
 class ContractEmployee extends Employee
 {
-    int workingDays;
-    double dailyRate;
+    double hours;
+    double ratePerHour;
 
-    ContractEmployee(int employeeId, String name,
-                    int workingDays, double dailyRate)
+    ContractEmployee(int id, String name, double hours, double ratePerHour)
     {
-        super(employeeId, name);
-
-        this.workingDays = workingDays;
-        this.dailyRate = dailyRate;
+        super(id, name);
+        this.hours = hours;
+        this.ratePerHour = ratePerHour;
     }
 
     @Override
     double calculateSalary()
     {
-        return workingDays * dailyRate;
+        return hours * ratePerHour;
     }
 }
 
+
 class CommissionEmployee extends Employee
 {
-    double basicSalary;
     double sales;
     double commissionRate;
 
-    CommissionEmployee(int employeeId, String name,
-                       double basicSalary, double sales,
-                       double commissionRate)
+    CommissionEmployee(int id, String name, double sales, double commissionRate)
     {
-        super(employeeId, name);
-
-        this.basicSalary = basicSalary;
+        super(id, name);
         this.sales = sales;
         this.commissionRate = commissionRate;
     }
@@ -86,35 +79,32 @@ class CommissionEmployee extends Employee
     @Override
     double calculateSalary()
     {
-        return basicSalary + (sales * commissionRate / 100);
+        return sales * commissionRate / 100;
     }
 }
 
+
 void main()
 {
-    PermanentEmployee p =
-        new PermanentEmployee(101, "Krish", 40000, 5000);
-
-    ContractEmployee c =
-        new ContractEmployee(102, "Rahul", 20, 1000);
-
-    CommissionEmployee m =
-        new CommissionEmployee(103, "Amit", 20000, 100000, 5);
-
-    
-    IO.println("Permanent Salary with Extra Bonus: " + p.calculateSalary(3000));
-
-    
-    Employee employees[] = {p, c, m};
-
-   
-
-    for(int i = 0; i < employees.length; i++)
+    Employee[] employees =
     {
-        employees[i].display();
+        new PermanentEmployee(101, "Rahul", 30000, 5000),
+        new ContractEmployee(102, "Aman", 100, 200),
+        new CommissionEmployee(103, "Rohit", 100000, 10)
+    };
 
-        IO.println("Salary:" + employees[i].calculateSalary());
+ 
 
-       
+    for(Employee e : employees)
+    {
+        e.display();
+
+        IO.println("Salary: " + e.calculateSalary());
+
     }
+
+    PermanentEmployee p =
+        new PermanentEmployee(104, "Krish", 30000, 5000);
+
+    IO.println("Salary with Bonus: " + p.calculateSalary(5000));
 }
